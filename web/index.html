@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="mako" content="__TOKEN__"><title>MakoFetch · Video downloader</title>
+<link rel="icon" href="/fin.svg"><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M9 7l2-2a5.7 5.7 0 0 1 8 8l-2 2m-2 2-2 2a5.7 5.7 0 0 1-8-8l2-2"/></symbol>
+<symbol id="paste" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="5" rx="1.5"/><path d="M8 5H5v16h14V5h-3"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></symbol>
+</svg>
+<header><div class="wrap">
+<nav><strong><img src="/fin.svg" alt="">Mako<span>Fetch</span></strong>
+<button id="folderBtn"><svg><use href="#folder"/></svg>Open folder</button></nav>
+<div class="hero"><div><h1>Save a video<span>.</span></h1>
+<p>One link. One MP4 with sound.</p></div><img src="/mako.svg" alt=""></div>
+</div></header>
+<main class="wrap">
+<form id="form">
+<div class="topline"><label for="url">Video link</label>
+<div class="sites"><span><b class="rum">▶</b>Rumble</span><span><b class="yt">▶</b>YouTube</span><span><b class="red">●</b>Reddit</span><span><b class="tw">𝕏</b>Twitter</span></div></div>
+<div class="field"><svg><use href="#link"/></svg><input type="text" inputmode="url" id="url" required placeholder="Paste a video or post URL" autocomplete="off" spellcheck="false" maxlength="4096">
+<button type="button" id="pasteBtn"><svg><use href="#paste"/></svg>Paste</button></div>
+<div class="settings">
+<label class="quality"><svg><use href="#film"/></svg><select aria-label="Maximum resolution" id="quality">
+<option value="best">Best available</option><option value="1080">Up to 1080p</option><option value="720">Up to 720p</option><option value="480">Up to 480p</option><option value="360">Up to 360p</option>
+</select></label>
+<label class="toggle"><input type="checkbox" id="audio" checked><span></span>Require audio</label>
+<button class="primary" id="save"><svg><use href="#down"/></svg>Download</button>
+</div>
+<div id="youtube" hidden>
+<div><strong>YouTube engine</strong><p id="engineInfo">Try yt-dlp first, then PyTubeFix if needed.</p></div>
+<div role="radiogroup" aria-label="YouTube engine">
+<label><input type="radio" name="mode" value="auto" checked><span>Auto</span></label>
+<label><input type="radio" name="mode" value="yt-dlp"><span>yt-dlp</span></label>
+<label><input type="radio" name="mode" value="pytubefix"><span>PyTubeFix</span></label>
+</div>
+</div>
+<div id="error" role="alert" hidden></div>
+</form>
+<section><div class="topline"><h2>Downloads <span id="count">0</span></h2><button class="text" id="clear" hidden>Clear finished</button></div>
+<div id="empty"><div class="icon"><svg><use href="#down"/></svg></div><div><h3>Your queue is empty</h3><p>Paste a link above to start your first download.</p></div></div>
+<div id="jobs" aria-label="Download queue"></div>
+</section>
+<footer><span id="status">Connecting…</span><span id="location"></span></footer>
+</main>
+<template id="row"><article>
+<div class="icon"><svg><use href="#film"/></svg></div><div class="info"><h3></h3><p></p><progress max="100"></progress></div>
+<button class="action"></button></article></template>
+</body></html>

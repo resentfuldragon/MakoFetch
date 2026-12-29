@@ -1,0 +1,4 @@
+yt-dlp[default]>=2026.12.12
+imageio-ffmpeg>=0.6.0,<1
+nodejs-wheel-binaries>=22,<25
+pytubefix>=11.5.0,<12
