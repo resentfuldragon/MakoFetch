@@ -1,0 +1,82 @@
+MakoFetch third-party components
+================================
+
+MakoFetch itself is released under the MIT License (see LICENSE).
+
+The installers (Windows setup, .deb, AppImage, macOS .dmg) bundle the components
+below so that nothing needs to be installed separately. Versions are the newest
+allowed by requirements.txt when a release is built; the exact versions of each
+release are recorded in app/bundle-manifest.json inside the installed program,
+and the full licence texts are appended to the copy of this file that is
+installed with the program (app/THIRD-PARTY-LICENSES.txt).
+
+Component                Licence                         Notes
+-----------------------  ------------------------------  ---------------------------------------
+CPython 3.12             PSF-2.0                         Runtime, from python-build-standalone
+                                                         (Astral, MIT/BSD build scripts).
+  built-in libraries     OpenSSL (Apache-2.0), SQLite (public domain), zlib (Zlib),
+                         bzip2 (bzip2-1.0.6), xz/liblzma (0BSD/public domain),
+                         libffi (MIT), expat (MIT), mpdecimal (BSD-2-Clause),
+                         libuuid (BSD-3-Clause, Linux), ncurses (MIT-X11, Linux/macOS),
+                         libedit (BSD-3-Clause, Linux/macOS). Tcl/Tk is removed.
+pip                      MIT                             Used by the engine updater.
+yt-dlp                   Unlicense                       Download engine.
+yt-dlp-ejs               Unlicense AND MIT AND ISC       YouTube challenge scripts for yt-dlp.
+mutagen                  GPL-2.0-or-later  (!)           Dependency of yt-dlp[default]; loaded
+                                                         only inside the yt-dlp process.
+brotli                   MIT                             yt-dlp dependency.
+certifi                  MPL-2.0                         yt-dlp dependency (CA bundle).
+pycryptodomex            BSD-2-Clause / public domain    yt-dlp dependency.
+requests                 Apache-2.0                      yt-dlp dependency.
+urllib3                  MIT                             yt-dlp dependency.
+websockets               BSD-3-Clause                    yt-dlp dependency.
+charset-normalizer       MIT                             requests dependency.
+idna                     BSD-3-Clause                    requests dependency.
+pytubefix                MIT                             Second YouTube engine.
+aiohttp                  Apache-2.0 AND MIT              pytubefix dependency.
+aiohappyeyeballs         PSF-2.0                         aiohttp dependency.
+aiosignal                Apache-2.0                      aiohttp dependency.
+attrs                    MIT                             aiohttp dependency.
+frozenlist               Apache-2.0                      aiohttp dependency.
+multidict                Apache-2.0                      aiohttp dependency.
+propcache                Apache-2.0                      aiohttp dependency.
+yarl                     Apache-2.0                      aiohttp dependency.
+imageio-ffmpeg           BSD-2-Clause                    Python wrapper that ships FFmpeg.
+  FFmpeg binary          GPL-3.0-or-later  (!)           Static build (BtbN FFmpeg-Builds),
+                                                         configured with --enable-gpl
+                                                         --enable-version3; includes x264,
+                                                         x265 and other GPL/LGPL libraries.
+                                                         Run as a separate program.
+nodejs-wheel-binaries    MIT                             Python wrapper that ships Node.js.
+  Node.js binary         MIT                             Includes V8 (BSD-3-Clause), OpenSSL
+                                                         (Apache-2.0), ICU (Unicode-3.0),
+                                                         libuv (MIT) and others listed in its
+                                                         LICENSE file. Run as a separate program.
+
+Installer and packaging tools (not part of the running app):
+
+Inno Setup               Inno Setup License (permissive)  Windows setup and uninstaller stub.
+AppImage type2 runtime   MIT; statically links            Start-up code inside the AppImage
+                         squashfuse (BSD-2-Clause) and    file.
+                         libfuse (LGPL-2.1) (!)
+
+(!) = copyleft licence; see "Selling MakoFetch" below.
+
+Source code for the GPL components
+----------------------------------
+FFmpeg: https://ffmpeg.org/download.html; build recipe:
+https://github.com/BtbN/FFmpeg-Builds; packaged by https://github.com/imageio/imageio-ffmpeg.
+mutagen: https://github.com/quodlibet/mutagen (the Python source is also installed as-is).
+libfuse: https://github.com/libfuse/libfuse; AppImage runtime:
+https://github.com/AppImage/type2-runtime.
+
+Selling MakoFetch
+-----------------
+MakoFetch's own code is MIT and can be sold. FFmpeg (GPL-3.0) and mutagen
+(GPL-2.0+) are bundled as separate programs/libraries that MakoFetch starts as
+child processes; shipping them alongside a closed-source app is usually treated
+as "aggregation", but whoever distributes the installers must still follow the
+GPL for those parts: include their licence texts (done), and give buyers the
+corresponding source code or a written offer for it. If you charge for
+downloads, host a copy of the exact FFmpeg source yourself rather than relying
+only on the links above. Get legal advice before selling.
