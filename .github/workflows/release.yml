@@ -68,7 +68,7 @@ jobs:
       - run: node --check web/app.js
 
   windows:
-    needs: [version, test]
+    needs: version
     runs-on: windows-latest
     env:
       VERSION: ${{ needs.version.outputs.version }}
@@ -147,7 +147,7 @@ jobs:
           if-no-files-found: error
 
   linux:
-    needs: [version, test]
+    needs: version
     runs-on: ubuntu-22.04
     env:
       VERSION: ${{ needs.version.outputs.version }}
@@ -197,7 +197,7 @@ jobs:
           if-no-files-found: error
 
   macos:
-    needs: [version, test]
+    needs: version
     runs-on: macos-latest
     env:
       VERSION: ${{ needs.version.outputs.version }}
@@ -237,7 +237,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    needs: [version, windows, linux, macos]
+    needs: [version, test, windows, linux, macos]
     if: needs.version.outputs.tag != ''
     runs-on: ubuntu-latest
     permissions:
