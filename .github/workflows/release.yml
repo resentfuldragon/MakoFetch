@@ -177,7 +177,8 @@ jobs:
           sudo apt-get install -y ./dist/makofetch-linux-amd64.deb
           test -f /usr/share/applications/makofetch.desktop
           test -f /usr/share/icons/hicolor/256x256/apps/makofetch.png
-          desktop-file-validate /usr/share/applications/makofetch.desktop || true
+          sudo apt-get install -y desktop-file-utils
+          desktop-file-validate /usr/share/applications/makofetch.desktop /usr/share/applications/makofetch-update.desktop
           makofetch --smoke-test
           makofetch --no-browser --port 8765 & pid=$!
           for i in $(seq 60); do curl -fsS http://127.0.0.1:8765/ | grep -q MakoFetch && break; sleep 1; done
