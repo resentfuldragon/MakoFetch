@@ -12,3 +12,5 @@ cookies.txt
 .env
 .DS_Store
 Thumbs.db
+build/
+dist/
